@@ -1,12 +1,10 @@
 import '@/lib/polyfills';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
 import { ActivityIndicator, View } from 'react-native';
-import 'react-native-reanimated';
 
 import { EnvBanner } from '@/components/EnvBanner';
 import { useColorScheme } from '@/components/useColorScheme';
@@ -26,16 +24,11 @@ const queryClient = new QueryClient({
 });
 
 export default function RootLayout() {
-  const [loaded, error] = useFonts({
-    SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf'),
-  });
+  // No custom fonts to wait for: hide the splash once the root has mounted. The
+  // auth spinner in RootLayoutNav covers the session restore that follows.
   useEffect(() => {
-    if (error) throw error;
-  }, [error]);
-  useEffect(() => {
-    if (loaded) SplashScreen.hideAsync();
-  }, [loaded]);
-  if (!loaded) return null;
+    SplashScreen.hideAsync();
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>

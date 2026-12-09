@@ -88,7 +88,7 @@ A privacy-first habit and workout tracker with an AI coach — built with Expo, 
 | **Data**      | [Supabase](https://supabase.com/) (Postgres, Auth, RLS)                                          |
 | **AI**        | Google Gemini (`lib/gemini.ts`); optional FastAPI + pgvector RAG service in `rag/`               |
 | **Billing**   | RevenueCat (client) + webhook-fed, RLS-protected entitlements (server)                           |
-| **Animation** | `react-native-reanimated` v4 + Worklets                                                          |
+| **Animation** | React Native `Animated` (confetti) + `requestAnimationFrame` (count-up numbers)                  |
 | **Storage**   | `expo-secure-store`, `@react-native-async-storage/async-storage`                                 |
 | **Quality**   | ESLint, Prettier, Husky, lint-staged, commitlint, Jest, GitHub Actions, CodeQL, Dependabot       |
 
